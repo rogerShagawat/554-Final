@@ -54,9 +54,9 @@ The final section compares the original `Option A` baseline and Approaches `2` t
 | Approach 4 (`PCA k=40`) | 40 | 0.8872 | 0.8868 | 0.8906 | 0.8872 |
 | Approach 5 (Combined: 1 + 2 + 3) | 171 | 0.9133 | 0.9089 | 0.9121 | 0.9102 |
 
-- **Buckets and capital transforms help linear models most.** `Approach 1` raises Logistic Regression CV `areaUnderROC` by `+0.0072` (`0.9075` to `0.9147`) and exceeds GBT on 5-fold CV.
-- **Pruning removes noise safely.** `Approach 2` reduces `116` features to `68` while keeping testing `areaUnderROC` near baseline (`0.9034` LR, `0.9105` GBT).
-- **`PCA` lowers both models.** Compressing sparse one-hot columns into `40` dense components lowers testing `areaUnderROC` to `0.8868` (LR) and `0.8872` (GBT).
+- **Buckets and capital transforms lift Logistic Regression scores.** `Approach 1` raises Logistic Regression CV `areaUnderROC` from `0.9075` to `0.9147` at `regParam=0.0` (`+0.0072`). It also reaches `0.9137` at fixed `regParam=0.001`, exceeding GBT (`0.9128`).
+- **Approach 2 cuts features with minimal `areaUnderROC` change.** `Approach 2` reduces `116` features to `68` while keeping `areaUnderROC` near baseline (`0.9070` LR CV / `0.9034` testing and `0.9127` GBT CV / `0.9105` testing).
+- **`PCA` lowers both models.** Compressing sparse features into `40` components lowers testing `areaUnderROC` to `0.8868` (LR) and `0.8872` (GBT).
 
 ## Measured Cell Runtimes
 
