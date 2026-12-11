@@ -36,7 +36,7 @@ Verification ran in Python `3.15.3` with OpenJDK 17 (`JAVA_HOME=/opt/homebrew/op
 
 1. **Task 1 (Data Collection).** Cell 3 loads the UCI Adult dataset (`id=2`) with `ucimlrepo`, converts rows into a single Spark DataFrame (`df`), and displays sample rows.
 2. **Task 2 (Data Cleaning).** Inspection finds `3,620` rows (`7.41%`) with missing values across `workclass` (`2,799`), `occupation` (`2,809`), and `native-country` (`857`). The cleaning step replaces `NULL`, `""`, and `"?"` with `"Unknown"` using `df.na.fill(...)` and removes trailing periods from `income` (`<=50K`: `37,155`, `>50K`: `11,687`).
-3. **Task 3 (Feature Engineering).** Cell 9 plots distributions for all `6` numeric and `9` string columns. `randomSplit([0.8, 0.2], seed=42)` splits `df` into `39,227` training rows (`80.31%`) and `9,615` testing rows (`19.69%`). Task 3 runs `Approach 1`, adding `6` capital transforms, `Bucketizer` intervals for `age` and `hours-per-week`, and `OneHotEncoder` outputs (`134` features).
+3. **Task 3 (Feature Engineering).** Cell 9 plots distributions and prints numeric range/zero-share statistics (`capital-gain` `91.7%` zero, `capital-loss` `95.3%` zero). `randomSplit([0.8, 0.2], seed=42)` splits `df` into `39,227` training rows (`80.31%`, `76.00% <=50K`) and `9,615` testing rows (`19.69%`, `76.38% <=50K`). Task 3 builds `134` `Approach 1` features (`6` raw numeric, `6` capital transforms, `122` one-hot slots) and verifies their metadata breakdown.
 4. **Task 4 (Training).** Task 4 fits baseline `LogisticRegression` (training `areaUnderROC = 0.9168`, accuracy `0.8607`) and `GBTClassifier` (`20` trees, `1242` nodes, training `areaUnderROC = 0.9176`) on `train_ml_df`.
 5. **Task 5 (Tuning and Evaluation).** Five-fold `CrossValidator` evaluates `12` Logistic Regression combinations and `4` Gradient-Boosted Tree combinations (`stepSize=0.1`) optimizing `areaUnderROC`. Best 5-fold CV reaches `0.9147` for Logistic Regression (`regParam=0.0, elasticNetParam=1.0`) and `0.9128` for Gradient-Boosted Trees (`maxDepth=5, maxIter=40, stepSize=0.1`).
 6. **Task 6 (Prediction).** On `test_df`, tuned `LogisticRegression` reaches `0.9094` `areaUnderROC` (`0.8563` accuracy) and tuned `GBTClassifier` reaches `0.9100` `areaUnderROC` (`0.8571` accuracy).
@@ -60,4 +60,4 @@ The final section compares the original `Option A` baseline and Approaches `2` t
 
 ## Measured Cell Runtimes
 
-Total measured runtime across all timed code cells is `813.12 s` (`13.55 min`), led by `Comparison: Feature Approaches 1-5` (`538.21 s` / `66.19%`) and `Task 5: Tuning & 5-Fold CV` (`242.56 s` / `29.83%`).
+Total measured runtime across all timed code cells is `793.30 s` (`13.22 min`), led by `Comparison: Feature Approaches 1-5` (`521.97 s` / `65.80%`) and `Task 5: Tuning & 5-Fold CV` (`235.11 s` / `29.64%`).
