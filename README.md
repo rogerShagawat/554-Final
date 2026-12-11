@@ -21,6 +21,8 @@ This project uses a PySpark DataFrame and MLlib pipeline to predict whether indi
 2. Run all cells from top to bottom.
 3. Cell 2 installs missing packages only when needed, so Databricks keeps its built-in `pyspark` runtime.
 4. Cell 3 skips local macOS environment configuration when `/opt/homebrew/opt/openjdk@17` does not exist.
+5. Cell 15 computes Logistic Regression metrics with `roc_evaluator` and Spark SQL instead of `lr_model.summary` for Serverless support.
+6. Cell 18 resolves `SPARKML_TEMP_DFS_PATH` only on Databricks and drops missing `/Volumes` paths locally.
 
 ### Local macOS
 
@@ -50,7 +52,7 @@ The final section compares the original `Option A` baseline and Approaches `2` t
 | Baseline (Option A) | 116 | 0.9075 | 0.9032 | **0.9129** | 0.9104 |
 | Approach 1 (Buckets + Capital - Task 3) | 134 | **0.9147** | **0.9094** | 0.9128 | 0.9100 |
 | Approach 2 (Pruned + Grouped + Scaled) | 68 | 0.9070 | 0.9034 | 0.9127 | **0.9105** |
-| Approach 3 (Domain Interactions) | 201 | 0.9075 | 0.9037 | 0.9125 | 0.9100 |
+| Approach 3 (Domain Interactions) | 201 | 0.9076 | 0.9037 | 0.9125 | 0.9100 |
 | Approach 4 (`PCA k=40`) | 40 | 0.8872 | 0.8868 | 0.8906 | 0.8872 |
 | Approach 5 (Combined: 1 + 2 + 3) | 171 | 0.9133 | 0.9089 | 0.9121 | 0.9102 |
 
@@ -60,4 +62,4 @@ The final section compares the original `Option A` baseline and Approaches `2` t
 
 ## Measured Cell Runtimes
 
-Total measured runtime across all timed code cells is `793.30 s` (`13.22 min`), led by `Comparison: Feature Approaches 1-5` (`521.97 s` / `65.80%`) and `Task 5: Tuning & 5-Fold CV` (`235.11 s` / `29.64%`).
+Total measured runtime across all timed code cells is `911.52 s` (`15.19 min`), led by `Comparison: Feature Approaches 1-5` (`609.78 s` / `66.90%`) and `Task 5: Tuning & 5-Fold CV` (`258.46 s` / `28.35%`).
